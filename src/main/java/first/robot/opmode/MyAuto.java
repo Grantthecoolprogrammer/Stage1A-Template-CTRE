@@ -8,6 +8,7 @@ package first.robot.opmode;
 import first.robot.Robot;
 import org.wpilib.opmode.Autonomous;
 import org.wpilib.opmode.PeriodicOpMode;
+import org.wpilib.system.Timer;
 
 @Autonomous(name = "My Auto", group = "Group 1")
 public class MyAuto extends PeriodicOpMode {
@@ -18,9 +19,12 @@ public class MyAuto extends PeriodicOpMode {
     this.robot = robot;
   }
 
+  private final Timer autoTimer = new Timer();
+
   @Override
   public void start() {
     /* Called once when the robot is enabled. */
+    autoTimer.start();
   }
 
   /*
@@ -30,5 +34,11 @@ public class MyAuto extends PeriodicOpMode {
    * which can have periods that differ from the main Robot instance.
    */
   @Override
-  public void periodic() {}
+  public void periodic() {
+    if (autoTimer.hasElapsed(4.0)) {
+      robot.drivetrain.arcadeDrive(0.0, 0.0);
+    } else {
+      robot.drivetrain.arcadeDrive(0.5, 0.0);
+    }
+  }
 }

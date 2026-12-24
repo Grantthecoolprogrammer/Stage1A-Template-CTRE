@@ -24,5 +24,19 @@ public class MyTeleop extends PeriodicOpMode {
   public void periodic() {
     /* Called periodically (set time interval) while the robot is enabled. */
     robot.drivetrain.arcadeDrive(-XboxController.getRightY(), -XboxController.getLeftX());
+
+    if (XboxController.getRightBumperButton()) {
+      robot.intakeLauncher.setThrottle(0.0);
+      robot.feeder.setThrottle(0.75);
+    } else if (XboxController.getLeftBumperButton()) {
+      robot.intakeLauncher.setThrottle(0.8);
+      robot.feeder.setThrottle(-1.0);
+    } else if (XboxController.getAButton()) {
+      robot.intakeLauncher.setThrottle(-0.8);
+      robot.feeder.setThrottle(1.0);
+    } else {
+      robot.intakeLauncher.setThrottle(0.0);
+      robot.feeder.setThrottle(0.0);
+    }
   }
 }
